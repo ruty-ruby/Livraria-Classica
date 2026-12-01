@@ -20,7 +20,7 @@ const handleAddToCart = (product) => {
   <heroComponent />
   <featuredComponent />
   <div class="product-list-container">
-    <h2 class="store-title">Nosso Catálogo de Livros</h2>
+    <h2 class="store-title">Meu Catálogo de Livros</h2>
 
     <div class="products-grid">
       <ProductCard v-for="item in bookList" :key="item.id" :product="item" @add-to-cart="handleAddToCart" />

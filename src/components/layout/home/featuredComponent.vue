@@ -11,7 +11,7 @@
     </div>
     <div>
       <span class="mdi mdi-package-variant-closed"></span>
-      <h2>Nosso estoque</h2>
+      <h2>Meu estoque</h2>
     </div>
   </section>
 </template>
