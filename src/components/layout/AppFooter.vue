@@ -1,6 +1,4 @@
-<script setup>
-
-</script>
+<script setup></script>
 
 <template>
   <footer>
@@ -19,19 +17,13 @@
 
       <div class="contato">
         <h2>Contato</h2>
-        <p>
-          <i class="mdi mdi-phone-classic"></i> +55 (47) 0 1234-5678
-        </p>
-        <p>
-          <i class=" mdi mdi-calendar-multiselect"></i> 8h - 17h | seg - sex
-        </p>
-        <p>
-          <i class="mdi mdi-email"></i> contato@livraria.com
-        </p>
+        <p><i class="mdi mdi-phone-classic"></i> +55 (47) 0 1234-5678</p>
+        <p><i class="mdi mdi-calendar-multiselect"></i> 8h - 17h | seg - sex</p>
+        <p><i class="mdi mdi-email"></i> contato@BelaLivraria.com</p>
       </div>
     </div>
-    <hr>
-    <p class="direitos">&copy; Alguns direitos reservados. Bela Livraria 2026. </p>
+    <hr />
+    <p class="direitos">&copy; Alguns direitos reservados. Bela Livraria 2026.</p>
   </footer>
 </template>
 
@@ -50,7 +42,6 @@ footer {
     justify-content: space-between;
     max-width: 90%;
     padding: 1rem 0;
-
 
     & .redes {
       display: flex;
@@ -85,7 +76,7 @@ footer {
   }
 
   & hr {
-    color: #EDDDC4;
+    color: #edddc4;
     margin: 10px 0;
   }
 
