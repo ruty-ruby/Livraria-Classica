@@ -1,29 +1,59 @@
 <script setup>
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import CartItem from './CartItem.vue'
 import CartSummary from './CartSummary.vue'
+import { useCart } from '../../composables/useCart.js'
 
- defineProps({
+const props = defineProps({
   cartItems: {
     type: Array,
-    required: true
+    default: null,
   },
   cartTotal: {
     type: Number,
-    required: true
-  }
+    default: null,
+  },
 })
 
 const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
+const router = useRouter()
+const { items: sharedItems, total: sharedTotal, increase, decrease } = useCart()
+
+const displayedItems = computed(() => props.cartItems ?? sharedItems.value)
+const displayedTotal = computed(() => props.cartTotal ?? sharedTotal.value)
+
+const increaseQuantity = (item) => {
+  if (props.cartItems) emit('increase-qty', item)
+  else increase(item)
+}
+
+const decreaseQuantity = (item) => {
+  if (props.cartItems) emit('decrease-qty', item)
+  else decrease(item)
+}
+
+const goToStore = () => {
+  if (props.cartItems) {
+    emit('go-to-store')
+  } else {
+    router.push('/')
+  }
+}
 </script>
 
 <template>
+  <div v-if="displayedItems.length === 0" class="cart-empty">
+    <h1>Seu carrinho está vazio</h1>
+    <p>Escolha alguns livros do catálogo antes de concluir o pedido.</p>
+    <button class="btn-back" @click="goToStore">voltar a loja</button>
+  </div>
 
-  <div class="cart-page">
+  <div v-else class="cart-page">
     <div class="cart-wrapper">
       <h1 class="cart-title">Carrinho</h1>
 
       <div class="cart-container">
-
         <div class="cart-main">
           <div class="cart-header">
             <span class="header-titulo">Título</span>
@@ -33,19 +63,17 @@ const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
 
           <div class="cart-items">
             <CartItem
-              v-for="item in cartItems"
+              v-for="item in displayedItems"
               :key="item.id"
               :item="item"
-              @increase-qty="emit('increase-qty', item)"
-              @decrease-qty="emit('decrease-qty', item)"
+              @increase-qty="increaseQuantity(item)"
+              @decrease-qty="decreaseQuantity(item)"
             />
           </div>
 
           <div class="footer-layout-container">
             <div class="cart-footer-actions">
-              <button class="btn-back" @click="emit('go-to-store')">
-                voltar a loja
-              </button>
+              <button class="btn-back" @click="goToStore">voltar a loja</button>
 
               <div class="coupon-section">
                 <input type="text" placeholder="codigo de cumpom" class="coupon-input" />
@@ -53,10 +81,8 @@ const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
               </div>
             </div>
 
-            <CartSummary :totalProdutos="cartTotal" />
+            <CartSummary :totalProdutos="displayedTotal" />
           </div>
-
-
         </div>
       </div>
     </div>
@@ -64,6 +90,27 @@ const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
 </template>
 
 <style scoped>
+.cart-empty {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  color: #07152f;
+  padding: 40px 20px;
+}
+
+.cart-empty h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cart-empty p {
+  margin: 0 0 12px;
+}
+
 .footer-layout-container {
   display: flex;
   justify-content: space-between;
@@ -115,10 +162,10 @@ const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
   display: flex;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 2px solid #716b77;
+  border-bottom: 2px solid #07152f;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #532222;
+  color: #07152f;
 }
 
 .header-titulo {
@@ -202,5 +249,35 @@ const emit = defineEmits(['increase-qty', 'decrease-qty', 'go-to-store'])
   box-shadow: none;
   padding: 20px 0;
   width: 100%;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: sans-serif;
+}
+
+.cart-empty h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #532222;
+  margin-bottom: 20px;
+}
+
+.cart-empty p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.cart-empty .btn-back {
+  background-color: #532222;
+  color: #ede2cf;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: lowercase;
 }
 </style>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="124" viewBox="0 0 200 124" role="img" aria-label="Bela Livraria">
+  <rect width="200" height="124" fill="#1b1538"/>
+  <g fill="#c9a879">
+    <path d="M100 83C83 68 66 64 49 69c-5 2-8 6-9 11 18-4 38 1 60 20 22-19 42-24 60-20-1-5-4-9-9-11-17-5-34-1-51 14z"/>
+    <path d="M100 91C79 76 61 70 43 73l-4 7c23-4 41 4 61 24 20-20 38-28 61-24l-4-7c-18-3-36 3-57 18z"/>
+  </g>
+  <g fill="none" stroke="#c9a879" stroke-width="1.5">
+    <path d="M100 96V72"/>
+    <path d="M48 68c-8-5-13-12-13-21 10 2 18 7 23 14"/>
+    <path d="M152 68c8-5 13-12 13-21-10 2-18 7-23 14"/>
+  </g>
+  <text x="100" y="111" text-anchor="middle" fill="#c9a879" font-family="Georgia, serif" font-size="17" letter-spacing="1">BELA LIVRARIA</text>
+</svg>

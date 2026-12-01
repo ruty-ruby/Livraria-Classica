@@ -1,5 +1,4 @@
-<script>
-</script>
+<script></script>
 <template>
   <section class="featured">
     <div>
@@ -15,7 +14,6 @@
       <h2>Nosso estoque</h2>
     </div>
   </section>
-
 </template>
 <style scoped>
 .featured {
@@ -34,19 +32,19 @@
 
     & span {
       font-size: 40px;
-      color: #6F363A;
+      color: #6f363a;
     }
 
     & h2 {
       font-size: 30px;
       font-weight: 700;
-      color: #6F363A;
+      color: #07152f;
     }
   }
 
   & article:nth-child(2) {
-    border-left: 1px solid #6F363A;
-    border-right: 1px solid #6F363A;
+    border-left: 1px solid #07152f;
+    border-right: 1px solid #07152f;
   }
 }
 </style>

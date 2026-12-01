@@ -1,55 +1,34 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import ProductList from '../products/ProductList.vue'
 import CartPanel from '../cart/CartPanel.vue'
-
+import { useCart } from '../../composables/useCart.js'
 
 const currentScreen = ref('vitrine')
-const mockCart = ref([])
+const { items: mockCart, total: calculateTotal, add, increase, decrease } = useCart()
 
 const addedBookTitle = ref(null)
 
-const calculateTotal = computed(() => {
-  return mockCart.value.reduce((acc, item) => acc + item.preco * item.quantidade, 0)
-})
-
 const handleAddToCartInApp = (product) => {
-  const existingItem = mockCart.value.find((item) => item.id === product.id)
+  add(product)
 
-  if (existingItem) {
-    existingItem.quantidade++
-    addedBookTitle.value = `"${product.title}" já está no carrinho! `
-  } else {
-
-    mockCart.value.push({ ...product, quantidade: 1 })
-
-    addedBookTitle.value = `"${product.title}" `
-  }
+  addedBookTitle.value = mockCart.value.some((item) => item.id === product.id)
+    ? `"${product.title}" foi adicionado ao carrinho.`
+    : null
 
   setTimeout(() => {
     addedBookTitle.value = null
   }, 1000)
 }
 
-const addQuantity = (item) => {
-  item.quantidade++
-}
+const addQuantity = (item) => increase(item)
 
-const removeQuantity = (item) => {
-  if (item.quantidade > 1) {
-    item.quantidade--
-  } else {
-    mockCart.value = mockCart.value.filter((cartItem) => cartItem.id !== item.id)
-  }
-}
+const removeQuantity = (item) => decrease(item)
 </script>
 
 <template>
-
   <div id="app-container">
-
     <main class="main-content">
-
       <ProductList v-if="currentScreen === 'vitrine'" @add-to-cart="handleAddToCartInApp" />
 
       <div v-else-if="currentScreen === 'carrinho'">
@@ -59,11 +38,16 @@ const removeQuantity = (item) => {
           <button @click="currentScreen = 'vitrine'" class="btn-continue">Escolher Livros</button>
         </div>
 
-        <CartPanel v-else :cartItems="mockCart" :cartTotal="calculateTotal" @increase-qty="addQuantity"
-          @decrease-qty="removeQuantity" @go-to-store="currentScreen = 'vitrine'" />
+        <CartPanel
+          v-else
+          :cartItems="mockCart"
+          :cartTotal="calculateTotal"
+          @increase-qty="addQuantity"
+          @decrease-qty="removeQuantity"
+          @go-to-store="currentScreen = 'vitrine'"
+        />
       </div>
     </main>
-
   </div>
 </template>
 

@@ -31,17 +31,17 @@
       </div>
     </div>
     <hr>
-    <p class="direitos">&copy; Alguns direitos reservados. classic books 2026. </p>
+    <p class="direitos">&copy; Alguns direitos reservados. Bela Livraria 2026. </p>
   </footer>
 </template>
 
 <style scoped>
 footer {
   width: 100%;
-  background-color: #6F363A;
+  background-color: #07152f;
   padding: 50px;
   text-align: center;
-  color: #EDDDC4;
+  color: #f8fafc;
 
   box-shadow: 0 -10px 15px rgba(0, 0, 0, 0.37);
 
@@ -60,7 +60,7 @@ footer {
         margin: 0 10px;
         cursor: pointer;
         transition: 0.3s;
-        color: #EDDDC4;
+        color: #dbe8f5;
 
         &:hover {
           transform: scale(1.2);

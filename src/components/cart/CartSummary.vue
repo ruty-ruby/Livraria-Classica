@@ -35,9 +35,9 @@ defineProps({
   flex: 1;
   border: none;
   padding: 30px 24px;
-  background-color: #EDDDC4;
+  background-color: #dbe8f5;
   border-radius: 20px;
-  box-shadow: 0 0 50px  rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 50px rgba(7, 21, 47, 0.25);
   max-width: 380px;
 }
 

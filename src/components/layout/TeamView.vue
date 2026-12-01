@@ -5,19 +5,9 @@ const membroSelecionado = ref(null);
 
 const membros = [
   {
-    nome: "Bianca Holanda De Jesus",
+    nome: "Ruty Liandra Matta Ribeiro de Lima",
     turma: "2info2",
-    github: "Bianca161",
-  },
-  {
-    nome: "Mizael Estevam ",
-    turma: "2info2",
-    github: "mizaelestevam",
-  },
-  {
-    nome: "Sara Schulz",
-    turma: "2info2",
-    github: "saraSchulz",
+    github: "ruty-ruby",
   },
 ];
 
@@ -32,11 +22,11 @@ function voltar() {
 <template>
   <section class="nossoEquipe">
     <div class="titulo">
-      <h2>Nossa Equipe</h2>
+      <h2>Eu</h2>
     </div>
     <div class="equipe">
       <div class="lista" :class="{ ativo: membroSelecionado }">
-        <h3>Membros:</h3>
+        <h3>Membro:</h3>
         <ul>
           <li v-for="m in membros" :key="m.nome" @click="selecionarMembro(m)"
             :class="{ selecionado: membroSelecionado?.nome === m.nome }">
@@ -55,7 +45,7 @@ function voltar() {
     <div class="space">
       <RouterLink to="/">
         <h1>
-          <img src="/logo.png" alt="Logo" class="logo">
+          <img src="/bela-livraria-logo.svg" alt="Bela Livraria" class="logo">
         </h1>
         para voltar para a vitrine
       </RouterLink>

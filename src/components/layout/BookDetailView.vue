@@ -54,7 +54,7 @@ const book = computed(() =>
     }
     & h2{
       font-size: 30px;
-      color: #455B68;
+      color: #1e4a78;
     }
     & p{
       font-size:18px;

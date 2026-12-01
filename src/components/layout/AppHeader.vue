@@ -7,7 +7,7 @@ defineEmits(['open-cart'])
     <nav>
       <h1>
         <RouterLink to="/">
-          <img src="/logo.png" alt="Logo" class="logo">
+          <img src="/bela-livraria-logo.svg" alt="Bela Livraria" class="logo">
         </RouterLink>
       </h1>
       <div class="search-wrapper">
@@ -17,7 +17,7 @@ defineEmits(['open-cart'])
         <li>Segurança</li>
         <li>
           <RouterLink to="/equipe">
-            Sobre nós
+            Sobre mim
           </RouterLink>
 
         </li>
@@ -43,7 +43,8 @@ header nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 10px rgba(7, 21, 47, 0.25);
+  background-color: #07152f;
 
   & h1 {
     & img {

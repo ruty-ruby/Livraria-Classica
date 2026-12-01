@@ -1,17 +1,17 @@
-<script>
-</script>
+<script></script>
 <template>
   <section class="hero">
     <div class="hero-content">
       <h3 class="outlined">Livro destaque</h3>
-      <h2>Memórias Póstumas de Brás Cubas </h2>
+      <h2>Memórias Póstumas de Brás Cubas</h2>
       <p>
-        Narrado por um defunto autor, o romance apresenta as memórias de Brás Cubas. Com humor e sarcasmo, ele revisita sua vida e seus fracassos. A obra rompe padrões tradicionais da narrativa. Machado de Assis critica a sociedade brasileira do século XIX. Um marco do realismo nacional.
+        Narrado por um defunto autor, o romance apresenta as memórias de Brás Cubas. Com humor e
+        sarcasmo, ele revisita sua vida e seus fracassos. A obra rompe padrões tradicionais da
+        narrativa. Machado de Assis critica a sociedade brasileira do século XIX. Um marco do
+        realismo nacional.
       </p>
       <button>
-        <RouterLink to="/livro/1">
-          Acessar página do livro
-        </RouterLink>
+        <RouterLink to="/livro/1"> Acessar página do livro </RouterLink>
       </button>
     </div>
     <div class="hero-image">
@@ -27,7 +27,7 @@
   padding: 2vh 3vw;
 
   & h2 {
-    color: #6F363A;
+    color: #07152f;
     font-size: 3rem;
     font-weight: 700;
   }
@@ -43,8 +43,8 @@
 
     & h3.outlined {
       background-color: transparent;
-      color: #6F363A;
-      border: 2px solid #6F363A;
+      color: #07152f;
+      border: 2px solid #07152f;
       padding: 15px 10px;
       border-radius: 5px;
       font-size: 1rem;
@@ -56,8 +56,8 @@
 
     & button {
       background-color: transparent;
-      border: 2px solid #6F363A;
-      color: #6F363A;
+      border: 2px solid #07152f;
+      color: #07152f;
       padding: 10px 20px;
       cursor: pointer;
       border-radius: 5px;
@@ -65,16 +65,16 @@
       transition: all 0.3s ease;
 
       & a {
-        color: #6F363A;
+        color: #07152f;
         text-decoration: none;
       }
     }
 
     & button:hover {
-      background-color: #6F363A;
-      color: #ede2cf;
+      background-color: #07152f;
+      color: #f8fafc;
       & a {
-        color: #ede2cf;
+        color: #f8fafc;
       }
     }
   }

@@ -42,7 +42,7 @@ const emit = defineEmits(['decrease-qty', 'increase-qty'])
   display: flex;
   align-items: center;
   padding: 24px 0;
-  border-bottom: 2px solid #6F363A;
+  border-bottom: 2px solid #07152f;
 }
 
 .product-info {

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import AppFooter from './components/layout/AppFooter.vue'
+import { RouterLink } from 'vue-router'
 
 const searchQuery = ref('')
 
@@ -10,7 +11,7 @@ const handleSearch = () => {
 
 const navigation = [
   { label: 'segurança', href: '#' },
-  { label: 'sobre nós', href: '/equipe' },
+  { label: 'sobre mim', href: '/equipe' },
   { label: 'Envio', href: '#' },
   { label: 'compras', href: '/carrinho' },
 ]
@@ -20,7 +21,7 @@ const navigation = [
   <header class="app-header">
     <div class="header-container">
       <div class="logo-section">
-        <img src="/logo.png" alt="Livraria Classica Logo" class="logo"/>
+        <img src="/bela-livraria-logo.svg" alt="Bela Livraria Logo" class="logo" />
       </div>
 
       <div class="search-section">
@@ -48,7 +49,9 @@ const navigation = [
         <div class="icons-group">
           <div class="icon-separator"></div>
           <button class="icon-button" title="Favoritos"><i class="mdi mdi-star"></i></button>
-          <button class="icon-button" title="Carrinho"><i class="mdi mdi-cart-outline"></i></button>
+          <RouterLink to="/carrinho" class="icon-button" title="Carrinho"
+            ><i class="mdi mdi-cart-outline"></i
+          ></RouterLink>
           <button class="icon-button" title="Login"><i class="mdi mdi-account"></i></button>
         </div>
       </nav>
@@ -60,8 +63,8 @@ const navigation = [
 
 <style scoped>
 .app-header {
-  background-color: #f5e6d3;
-  border-bottom: 1px solid #d4a574;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #1e4a78;
   position: fixed;
   top: 0;
   left: 0;
@@ -102,11 +105,11 @@ const navigation = [
   display: flex;
   align-items: center;
   width: 100%;
-  background-color: #e7d6bb;
+  background-color: #dbe8f5;
   border-radius: 12px;
   overflow: hidden;
   padding: 0.2rem;
-  box-shadow: inset 0 0 0 1px rgba(55, 32, 16, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(7, 21, 47, 0.12);
 }
 
 .search-input {
@@ -115,19 +118,19 @@ const navigation = [
   border: none;
   padding: 0.9rem 1rem;
   font-size: 0.95rem;
-  color: #372010;
+  color: #07152f;
   outline: none;
 }
 
 .search-input::placeholder {
-  color: #7d6347;
+  color: #1e4a78;
 }
 
 .search-button {
   background: transparent;
   border: none;
-  border-left: 1px solid rgba(55, 32, 16, 0.12);
-  color: #372010;
+  border-left: 1px solid rgba(7, 21, 47, 0.12);
+  color: #07152f;
   width: 48px;
   display: flex;
   align-items: center;
@@ -168,7 +171,7 @@ const navigation = [
 }
 
 .nav-link:hover {
-  color: #8b5a3c;
+  color: #1e4a78;
 }
 
 .icons-group {
@@ -178,8 +181,9 @@ const navigation = [
 }
 
 .icon-button {
-  background-color: #f3e6d2;
-  border: 1px solid rgba(55, 32, 16, 0.12);
+  background-color: #dbe8f5;
+  border: 1px solid rgba(7, 21, 47, 0.12);
+  color: #07152f;
   border-radius: 10px;
   width: 44px;
   height: 44px;
