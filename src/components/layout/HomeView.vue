@@ -8,17 +8,17 @@ const currentScreen = ref('vitrine')
 const { items: mockCart, total: calculateTotal, add, increase, decrease } = useCart()
 
 const addedBookTitle = ref(null)
+let messageTimer = null
 
 const handleAddToCartInApp = (product) => {
   add(product)
 
-  addedBookTitle.value = mockCart.value.some((item) => item.id === product.id)
-    ? `"${product.title}" foi adicionado ao carrinho.`
-    : null
+  addedBookTitle.value = `“${product.title}” foi adicionado ao carrinho.`
 
-  setTimeout(() => {
+  if (messageTimer) clearTimeout(messageTimer)
+  messageTimer = setTimeout(() => {
     addedBookTitle.value = null
-  }, 1000)
+  }, 2000)
 }
 
 const addQuantity = (item) => increase(item)
@@ -28,6 +28,13 @@ const removeQuantity = (item) => decrease(item)
 
 <template>
   <div id="app-container">
+    <Transition name="toast">
+      <div v-if="addedBookTitle" class="cart-toast" role="status" aria-live="polite">
+        <i class="mdi mdi-cart-check"></i>
+        <span>{{ addedBookTitle }}</span>
+      </div>
+    </Transition>
+
     <main class="main-content">
       <ProductList v-if="currentScreen === 'vitrine'" @add-to-cart="handleAddToCartInApp" />
 
@@ -121,5 +128,27 @@ const removeQuantity = (item) => decrease(item)
 
 .btn-continue:hover {
   background-color: #54282d;
+}
+
+.cart-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #693339;
+  color: #ede2cf;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease;
+  opacity: 0.9;
+  z-index: 2000;
+}
+
+.cart-toast i {
+  font-size: 1.2rem;
 }
 </style>
